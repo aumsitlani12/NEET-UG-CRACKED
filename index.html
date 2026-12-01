@@ -19,10 +19,33 @@ nav button{flex:1;background:0;border:0;color:var(--m);font-size:10px;padding:4p
 .ch{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #ffffff10}
 .big{font-size:38px;font-weight:800}.hot{color:var(--y)}
 @keyframes up{from{opacity:0;transform:translateY(12px)}}#app>*{animation:up .4s both}.card{transition:transform .15s}.card:active{transform:scale(.985)}.lv{font-size:12px;color:var(--y);font-weight:700}.toast{position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:50%;transform:translateX(-50%);background:var(--g);color:#032;padding:8px 16px;border-radius:99px;font-weight:700;z-index:9;animation:up .3s}.cf{position:fixed;top:-14px;width:8px;height:12px;z-index:9;animation:fall 1.8s linear forwards}@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}.nt{white-space:pre-wrap;font-size:13px;line-height:1.65;margin-top:6px}details summary{font-weight:700}
+
+:root{--bg:#060914;--c:#ffffff0d;--c2:#ffffff14;--a:#a855f7;--b:#22d3ee;--p:#ff5fa2}
+body{background:#060914;font-family:"Segoe UI",Roboto,system-ui,sans-serif;padding-bottom:110px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(500px 300px at 10% 0,#a855f755,transparent),radial-gradient(500px 400px at 100% 30%,#22d3ee33,transparent),radial-gradient(400px 300px at 0 100%,#ff5fa233,transparent)}
+h1{font-size:26px;font-weight:800;background:linear-gradient(90deg,#fff,#c4b5fd,#67e8f9);-webkit-background-clip:text;color:transparent}
+.card{background:var(--c);backdrop-filter:blur(14px);border:1px solid #ffffff1c;border-radius:22px;padding:16px;box-shadow:0 8px 30px #0006}
+.g,.hero{background:linear-gradient(135deg,#7c3aed,#db2777 60%,#f59e0b);background-size:200% 200%;animation:sh 8s ease infinite;border:0}
+.hero{background:linear-gradient(135deg,#312e81,#6d28d9 55%,#0e7490)}
+@keyframes sh{50%{background-position:100% 50%}}
+.btn{border-radius:99px;padding:11px 18px;box-shadow:0 4px 18px #a855f766;background:linear-gradient(135deg,#a855f7,#22d3ee)}
+.btn.s{background:#ffffff1a;box-shadow:none}
+nav{left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 10px);border-radius:26px;border:1px solid #ffffff22;background:#0d1226cc;box-shadow:0 10px 40px #000a}
+nav .on{color:#fff;background:#ffffff1c;border-radius:18px}
+.tr{border-left:4px solid var(--p)}.tr.Physics{border-color:#22d3ee}.tr.Chemistry{border-color:#34d399}.tr.Biology{border-color:#fbbf24}
+.bar{height:10px}.bar i{background:linear-gradient(90deg,#a855f7,#22d3ee,#34d399)}
+.opt{border-radius:16px;background:#ffffff12}
 </style></head><body><div id="app"></div>
 <nav id="nav"></nav>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>window.LES={};function addPack(o){Object.assign(LES,o)}</script>
 <script>
+const fmt=t=>t.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+const TR=[["Physics","Speed ≠ velocity","|Average velocity| ≤ average speed. A full lap gives displacement 0, so average velocity = 0."],["Physics","Convert units first","cm→m, g→kg, eV→J (×1.6×10⁻¹⁹), μF→10⁻⁶ F. Half of wrong answers are unit slips."],["Physics","Sign convention","Lens/mirror: Cartesian. Object distance u is NEGATIVE. Real image from a mirror is in front."],["Physics","Capacitors are opposite of resistors","Series C: 1/C adds. Parallel C: C adds. Resistors are the reverse."],["Physics","g with depth vs height","Depth d: g′=g(1−d/R), zero at centre. Height h (small): g′≈g(1−2h/R)."],["Physics","Photoelectric traps","Intensity changes current, not KE. Stopping potential depends on frequency, not intensity."],["Physics","Top of projectile","Velocity is u cosθ there (not zero). Only vertical component is zero."],["Chemistry","IE exceptions","Be>B, N>O, Mg>Al, P>S in first ionisation enthalpy."],["Chemistry","Electron gain","Cl is more negative than F (F is small, repulsion). O/S: second EGE is positive."],["Chemistry","Exceptional configs","Cr: 3d⁵4s¹, Cu: 3d¹⁰4s¹. Ions lose 4s electrons BEFORE 3d. Fe³⁺ has 5 unpaired e⁻."],["Chemistry","Shape ≠ hybridisation","Count lone pairs. XeF₄: sp³d² but square planar. NH₃: sp³ but pyramidal."],["Chemistry","Markovnikov","Anti-Markovnikov only with HBr + peroxide (not HCl/HI)."],["Chemistry","SN1 vs SN2","SN1: 3°>2°>1° (carbocation). SN2: 1°>2°>3° (steric)."],["Chemistry","Acid strength","HI>HBr>HCl>HF (bond strength). Not electronegativity."],["Biology","Meiosis I events","Synapsis=zygotene, crossing over=pachytene, chiasmata=diplotene, terminalisation=diakinesis."],["Biology","RQ values","Carbohydrate 1, fat ~0.7, protein ~0.9."],["Biology","Plant hormones","Auxin: apical dominance. GA: bolting. Cytokinin: cytokinesis/delays senescence. ABA: stress, dormancy. Ethylene: ripening."],["Biology","Replication","Leading strand continuous; lagging discontinuous (Okazaki, ligase). Replication is 5′→3′ only."],["Biology","Oogenesis","Meiosis II completes only after sperm entry. Arrest: prophase I, then metaphase II."]];
+const trD=()=>{const d=new Date().getDate();return [0,1,2].map(i=>TR[(d*3+i)%TR.length])};
+const traps3=()=>`<div class="card"><b>⚠️ Today's silly-mistake alerts</b>${trD().map(x=>`<div class="ch"><span class="chip">${x[0]}</span><span style="font-size:13px"><b>${x[1]}:</b> ${x[2]}</span></div>`).join("")}</div>`;
+function traps(){const f=st.tf||"All";return `<h1>Trap Zone ⚠️</h1><small>Silly mistakes that cost NEET marks. Read these daily.</small><div class="row" style="margin:10px 0">${["All","Physics","Chemistry","Biology"].map(x=>`<button class="btn ${f==x?"":"s"}" onclick="st.tf='${x}';render()">${x}</button>`).join("")}</div>${TR.filter(x=>f=="All"||x[0]==f).map(x=>`<div class="card tr ${x[0]}"><b>${x[1]}</b><div class="nt">${x[2]}</div></div>`).join("")}`}
+const LS=c=>{const L=LES[c];if(!L)return"";const i=st.ls||0,x=L[i];return `<div class="card hero"><div class="row sp"><b>🧠 Zero-to-hero lesson</b><small>${i+1}/${L.length}</small></div><div class="bar"><i style="width:${pct(i+1,L.length)}%"></i></div><h2>${x[0]}</h2><div class="nt">${fmt(x[1])}</div><div class="row sp" style="margin-top:12px"><button class="btn s" onclick="st.ls=Math.max(0,${i}-1);render()">←</button><button class="btn" onclick="${i<L.length-1?"st.ls="+(i+1)+";xp(5,'Step')":"xp(30,'Lesson complete!');boom()"};render()">${i<L.length-1?"Got it →":"Finish 🎉"}</button></div></div>`};
 const SYL={Physics:["Units & Measurements","Kinematics","Laws of Motion","Work Energy Power","Rotational Motion","Gravitation","Properties of Solids & Liquids","Thermodynamics","Kinetic Theory","Oscillations & Waves","Electrostatics","Current Electricity","Magnetic Effects & Magnetism","EMI & AC","EM Waves","Ray Optics","Wave Optics","Dual Nature","Atoms & Nuclei","Semiconductors"],
 Chemistry:["Basic Concepts (Mole)","Structure of Atom","Periodic Table","Chemical Bonding","Thermodynamics (Chem)","Equilibrium","Redox","Solutions","Electrochemistry","Chemical Kinetics","d & f Block","Coordination Compounds","p-Block","Hydrocarbons","GOC","Haloalkanes & Haloarenes","Alcohols Phenols Ethers","Aldehydes Ketones Acids","Amines","Biomolecules"],
 Biology:["Diversity of Living World","Plant Kingdom","Animal Kingdom","Morphology of Flowering Plants","Anatomy of Flowering Plants","Structural Organisation in Animals","Cell: Unit of Life","Biomolecules (Bio)","Cell Cycle","Photosynthesis","Respiration in Plants","Plant Growth","Breathing & Exchange of Gases","Body Fluids & Circulation","Excretion","Locomotion","Neural Control","Chemical Coordination","Sexual Reproduction in Plants","Human Reproduction","Reproductive Health","Genetics (Inheritance)","Molecular Basis of Inheritance","Evolution","Human Health & Disease","Microbes","Biotechnology","Organisms & Populations","Ecosystem & Biodiversity"]};
@@ -90,84 +113,4 @@ function impN(){try{Object.assign(S.pack,JSON.parse($("#np").value));save();toas
 const $=s=>document.querySelector(s),today=()=>new Date().toISOString().slice(0,10),dd=d=>Math.ceil((new Date(d)-new Date(today()))/864e5);
 const ALL=Object.entries(SYL).flatMap(([s,l])=>l.map(c=>({s,c})));
 let tab="home",st={};
-const TABS=[["home","🏠","Home"],["plan","📅","Plan"],["learn","📖","Learn"],["test","📝","Test"],["rev","🔁","Revise"],["board","🎓","Boards"]];
-function nav(){$("#nav").innerHTML=TABS.map(t=>`<button class="${tab==t[0]?"on":""}" onclick="go('${t[0]}')"><b>${t[1]}</b>${t[2]}</button>`).join("")}
-function go(t){tab=t;st={};render()}
-const pct=(a,b)=>Math.round(100*a/b);
-function render(){nav();$("#app").innerHTML=({home,plan,learn,test,rev,board})[tab]();window.scrollTo(0,0)}
-const neetDays=()=>Math.max(0,dd("2027-05-02"));
-function streak(){let n=0,d=new Date();while(S.log[d.toISOString().slice(0,10)]){n++;d.setDate(d.getDate()-1)}return n}
-/* HOME */
-function home(){const done=Object.keys(S.done).length,mins=S.log[today()]||0;
-const lv=LV(),b0=50*(lv-1)**2,b1=50*lv**2;return `<h1>NEET Ace 2027 🎯</h1><small>"${QT[new Date().getDate()%QT.length]}"</small>
-<div class="card"><div class="row sp"><b>Lv ${lv} · ${TITLES[Math.min(lv-1,6)]}</b><span class="lv">⚡ ${S.xp} XP</span></div><div class="bar"><i style="width:${pct(S.xp-b0,b1-b0)}%"></i></div><small>Chapter +50 · correct answer +5 · focus +1/min · revision +10</small></div>
-<div class="card"><b>🎯 Today's quests</b>${[["⏱ Focus 50 min",mins>=50],["📖 Finish a chapter",Object.values(S.done).includes(today())],["📝 Take a test",(S.res||[]).some(r=>r.d==today())]].map(q=>`<div class="ch">${q[1]?"✅":"⬜"} ${q[0]}</div>`).join("")}</div>
-<div class="card g"><div class="row sp"><div><div class="big">${neetDays()}</div>days to NEET (est. early May 2027)</div><div style="text-align:right"><div class="big">🔥${streak()}</div>day streak</div></div></div>
-<div class="card"><div class="row sp"><b>Syllabus done</b><span>${done}/${ALL.length}</span></div><div class="bar"><i style="width:${pct(done,ALL.length)}%"></i></div>
-${Object.entries(SYL).map(([s,l])=>`<small>${s}: ${l.filter(c=>S.done[c]).length}/${l.length}</small>`).join(" · ")}</div>
-<div class="card"><b>Focus timer</b> <small>today: ${mins} min</small><div class="big" id="tm">25:00</div><div class="row"><button class="btn" onclick="tmr(25)">25 min</button><button class="btn s" onclick="tmr(50)">50 min</button><button class="btn s" onclick="tmr(0)">Stop</button></div></div>
-<div class="card"><b>Due for revision</b>${dueRev().map(c=>`<div class="ch">🔁 ${c}<button class="btn s" style="margin-left:auto" onclick="revDone('${c.replace(/'/g,"\\'")}')">Done</button></div>`).join("")||"<br><small>Nothing due. Finish chapters to schedule revisions (day 1,3,7,21).</small>"}</div>
-<div class="card"><b>Daily rule 💡</b><br><small>NCERT line-by-line for Biology + 50 PYQs/day + 1 full test/week with analysis. Biology = 360 marks; every NCERT line counts.</small></div>`}
-let T;function tmr(m){clearInterval(T);if(!m)return;let s=m*60;T=setInterval(()=>{s--;const e=$("#tm");if(e)e.textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");if(s<=0){clearInterval(T);S.log[today()]=(S.log[today()]||0)+m;xp(m,"Focus");boom();alert("Session done! Take a break 🎉");render()}},1000)}
-function dueRev(){return Object.keys(S.rev).filter(c=>S.rev[c]<=today())}
-function revDone(c){delete S.rev[c];xp(10,"Revised");render()}
-/* LEARN */
-function learn(){if(st.ch)return chapter();
-return `<h1>Learn 📖</h1><small>⭐ = high-yield · 📚 = notes ready</small><details class="card"><summary>Import notes pack</summary><small>JSON: {"Chapter name":"notes text"}</small><textarea id="np" rows="3"></textarea><button class="btn s" onclick="impN()">Import</button></details>`+Object.entries(SYL).map(([s,l])=>`<h2>${s}</h2><div class="card">${l.map(c=>`<div class="ch" onclick="st.ch='${c.replace(/'/g,"\\'")}';st.s='${s}';render()"><span>${S.done[c]?"✅":"⬜"}</span><span style="flex:1">${HOT.includes(c)?"⭐ ":""}${c}${NOTES[c]||S.pack[c]?" 📚":""}</span><small>${["","😕","🙂","💪"][S.mast[c]||0]}</small></div>`).join("")}</div>`).join("")}
-const STAGES=[["🎬 1. Hook (5 min)","Ask: what real problem does this chapter solve? Read the chapter intro + flip through diagrams and headings in NCERT. Don't memorise anything yet."],["🧱 2. Zero-to-base (30–45 min)","Learn definitions & terms in your own words. Draw the main concept map. If something is unclear, use the AI prompt below to get it explained from scratch with analogies."],["📘 3. NCERT line-by-line (45 min)","Read NCERT fully. Underline facts, exceptions, examples, numbers, diagrams. (Biology & Chemistry: 80%+ direct NCERT.)"],["🧠 4. Active recall (15 min)","Close the book. Write everything you remember. Teach it aloud (Feynman). Gaps = your revision list."],["⚔️ 5. Practice (60 min)","Solve 30–50 MCQs: NCERT exemplar → PYQs (last 10 years) → coaching DPP. Log mistakes."],["🔁 6. Lock it in","Mark done → auto-revision on day 1, 3, 7, 21 and add key formulas/diagrams to Revise cards."]];
-function chapter(){const c=st.ch,q=c.replace(/'/g,"\\'");
-const pr=`Teach me "${c}" (${st.s}, NEET 2027, NTA syllabus) from absolute zero: simple analogies, then NCERT-level detail, key diagrams/tables/formulas, common traps, 15 NEET-style MCQs with explanations.`;
-return `<button class="btn s" onclick="st={};render()">← Back</button><h1 style="margin-top:10px">${c}</h1><span class="chip">${st.s}</span>${HOT.includes(c)?'<span class="chip hot">⭐ High-yield</span>':""}
-${NT(c)}${STAGES.map((x,i)=>`<div class="card"><b>${x[0]}</b><br><small style="color:var(--t)">${x[1]}</small></div>`).join("")}
-<div class="card"><b>🤖 Stuck? Copy this prompt into Claude</b><textarea rows="4" readonly id="pr">${pr}</textarea><button class="btn" onclick="navigator.clipboard.writeText($('#pr').value);this.textContent='Copied ✓'">Copy prompt</button></div>
-<div class="card"><b>My confidence</b><div class="row">${["😕 Weak","🙂 OK","💪 Strong"].map((t,i)=>`<button class="btn ${S.mast[c]==i+1?"":"s"}" onclick="S.mast['${q}']=${i+1};save();render()">${t}</button>`).join("")}</div></div>
-<div class="card"><b>My notes / mistakes</b><textarea rows="5" oninput="S.note['${q}']=this.value;save()">${S.note[c]||""}</textarea></div>
-<button class="btn" style="width:100%" onclick="finish('${q}')">${S.done[c]?"✅ Completed (tap to undo)":"Mark chapter complete"}</button>`}
-function finish(c){if(S.done[c]){delete S.done[c];delete S.rev[c]}else{S.done[c]=today();xp(50,"Chapter done!");boom();const d=new Date();d.setDate(d.getDate()+1);S.rev[c]=d.toISOString().slice(0,10)}save();render()}
-/* TEST */
-function test(){if(st.q)return quiz();
-return `<h1>Mock Tests 📝</h1><small>+4 / −1 marking · built-in bank has ${QB.length} questions. Paste more as JSON below.</small>
-<div class="card"><b>Subject</b><select id="ts"><option>All</option><option>Physics</option><option>Chemistry</option><option>Biology</option></select><b>Type</b><select id="tt"><option>All</option><option>PYQ-style</option><option>Concept</option></select>
-<button class="btn" style="width:100%;margin-top:8px" onclick="startQ()">Start test</button></div>
-<div class="card"><b>Import questions (JSON)</b><small><br>[["Physics","Chapter","Question",["A","B","C","D"],0,"Explanation","PYQ-style"]]</small><textarea id="imp" rows="3"></textarea><button class="btn s" onclick="imp()">Add</button></div>
-<div class="card"><b>Past results</b>${(S.res||[]).slice(-5).reverse().map(r=>`<div class="ch">${r.d} · ${r.sc} marks · ${r.n} Qs</div>`).join("")||"<br><small>None yet</small>"}</div>`}
-function imp(){try{const a=JSON.parse($("#imp").value);QB.push(...a);alert("Added "+a.length)}catch(e){alert("Invalid JSON")}}
-function startQ(){const s=$("#ts").value,t=$("#tt").value;let l=QB.filter(q=>(s=="All"||q[0]==s)&&(t=="All"||q[6]==t));if(!l.length)return alert("No questions");st={q:l.sort(()=>Math.random()-.5),i:0,a:{},t0:Date.now()};render()}
-function quiz(){const q=st.q;if(st.fin){let sc=0,c=0,w=0;q.forEach((x,i)=>{if(st.a[i]==null)return;st.a[i]==x[4]?(sc+=4,c++):(sc-=1,w++)});
-if(!st.saved){(S.res=S.res||[]).push({d:today(),sc,n:q.length});save();st.saved=1;xp(Math.max(0,c*5),"Test");if(c>=q.length*.7)boom()}
-return `<h1>Result</h1><div class="card g"><div class="big">${sc}/${q.length*4}</div>✔ ${c} · ✘ ${w} · skipped ${q.length-c-w}</div>`+q.map((x,i)=>`<div class="card"><small>${x[0]} · ${x[1]} · ${x[6]}</small><br>${x[2]}<br><small class="${st.a[i]==x[4]?"":"hot"}">Your: ${st.a[i]==null?"–":x[3][st.a[i]]} · Correct: ${x[3][x[4]]}</small><br><small>💡 ${x[5]}</small></div>`).join("")+`<button class="btn" onclick="st={};render()">Done</button>`}
-const x=q[st.i];return `<div class="row sp"><b>Q${st.i+1}/${q.length}</b><small>${x[0]} · ${x[6]}</small></div><div class="bar"><i style="width:${pct(st.i+1,q.length)}%"></i></div>
-<div class="card"><p style="font-size:16px;line-height:1.5">${x[2]}</p>${x[3].map((o,i)=>`<button class="opt ${st.a[st.i]===i?"sel":""}" onclick="st.a[st.i]=${i};render()">${"ABCD"[i]}. ${o}</button>`).join("")}</div>
-<div class="row sp"><button class="btn s" onclick="if(st.i>0){st.i--;render()}">←</button><button class="btn s" onclick="delete st.a[st.i];render()">Clear</button><button class="btn" onclick="st.i<q.length-1?(st.i++,render()):(st.fin=1,render())">${st.i<q.length-1?"Next →":"Submit"}</button></div>`}
-/* REVISE */
-function rev(){const i=st.f||0,c=FC[i%FC.length];
-return `<h1>Quick Revise 🔁</h1><small>Formulas · cycles · charts (${FC.length} cards)</small>
-<div class="card fc" onclick="st.fl=!st.fl;render()"><div>${st.fl?c[1]:"<b>"+c[0]+"</b><br><small>tap to flip</small>"}</div></div>
-<div class="row sp"><button class="btn s" onclick="st.f=(i+FC.length-1)%FC.length;st.fl=0;render()">←</button><small>${i+1}/${FC.length}</small><button class="btn" onclick="st.f=(i+1)%FC.length;st.fl=0;render()">Next →</button></div>
-<h2>Weak chapters</h2><div class="card">${ALL.filter(x=>S.mast[x.c]==1).map(x=>`<div class="ch">😕 ${x.c} <small>${x.s}</small></div>`).join("")||"<small>Mark chapters as 😕 Weak in Learn to list them here.</small>"}</div>`}
-/* BOARDS */
-function board(){const d=S.boards?dd(S.boards):null;
-return `<h1>Boards 🎓</h1><div class="card g">${d==null?'Set board exam date':`<span class="big">${d}</span> days left`}<input type="date" value="${S.boards}" onchange="S.boards=this.value;save();render()"></div>
-<h2>✍️ Theory & subjective strategy</h2><div class="card">${TIPS.map(t=>`<p style="margin:6px 0;font-size:13px">• ${t}</p>`).join("")}</div>
-<h2>🧪 Practicals checklist</h2><small>Confirm the exact list with your school.</small>`+Object.entries(PRAC).map(([s,l])=>`<div class="card"><b>${s}</b> <small>${l.filter(e=>S.prac[s+e]).length}/${l.length}</small>${l.map(e=>`<label class="ch"><input type="checkbox" style="width:auto" ${S.prac[s+e]?"checked":""} onchange="S.prac['${s+e}']=this.checked;save();render()">${e}</label>`).join("")}</div>`).join("")}
-/* PLAN */
-function plan(){const up=S.tests.filter(t=>dd(t.date)>=0).sort((a,b)=>a.date.localeCompare(b.date));
-return `<h1>Planner 📅</h1>
-<div class="card"><b>Add Physics Wallah test</b><input id="tn" placeholder="Test name (e.g. NEET Major 3)"><input id="td" type="date"><input id="tc" placeholder="Chapters (comma separated, e.g. Kinematics, Genetics)"><button class="btn" onclick="addT()">Add</button>
-<hr style="border:0;border-top:1px solid #ffffff14;margin:12px 0"><b>Upload schedule PDFs</b><br><small>Needs internet. Dates found are added; you can edit names/chapters later.</small><input type="file" accept="application/pdf" multiple onchange="pdfs(this.files)"></div>
-<div class="card"><b>Upcoming tests</b>${up.map((t,i)=>`<div class="ch"><div style="flex:1"><b>${t.name}</b><br><small>${t.date} · in ${dd(t.date)}d · ${t.ch||"syllabus not set"}</small></div><button class="btn s" onclick="S.tests.splice(S.tests.indexOf(S.tests.find(x=>x.date=='${t.date}'&&x.name=='${t.name.replace(/'/g,"\\'")}')),1);save();render()">✕</button></div>`).join("")||"<br><small>None added</small>"}</div>
-<div class="card"><div class="row sp"><b>Study hours/day</b><input type="number" style="width:80px" value="${S.hours}" onchange="S.hours=+this.value;save();render()"></div></div>
-${[0,1,2].map(daySched).join("")}`}
-function addT(){const n=$("#tn").value,d=$("#td").value;if(!n||!d)return;S.tests.push({name:n,date:d,ch:$("#tc").value});save();render()}
-async function pdfs(fs){let n=0;for(const f of fs){try{const p=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;for(let i=1;i<=p.numPages;i++){const tx=(await(await p.getPage(i)).getTextContent()).items.map(x=>x.str).join(" ");const re=/(\d{1,2})[\/\-.](\d{1,2})[\/\-.](20\d{2})/g;let m;while(m=re.exec(tx)){const d=`${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`;if(!S.tests.some(t=>t.date==d)){S.tests.push({name:"Test ("+f.name.slice(0,18)+")",date:d,ch:""});n++}}}}catch(e){alert("Could not read "+f.name)}}save();alert(n+" dates added");render()}
-function prio(){const up=S.tests.filter(t=>dd(t.date)>=0).sort((a,b)=>a.date.localeCompare(b.date));const out=[];
-up.forEach(t=>{const tk=(t.ch||"").toLowerCase().split(",").map(x=>x.trim()).filter(Boolean);ALL.forEach(x=>{if(tk.some(k=>x.c.toLowerCase().includes(k)||k.includes(x.c.toLowerCase()))&&!out.includes(x))out.push(x)})});
-ALL.filter(x=>!S.done[x.c]).sort((a,b)=>(HOT.includes(b.c)-HOT.includes(a.c))).forEach(x=>{if(!out.includes(x))out.push(x)});return out}
-function daySched(_,o){const d=new Date();d.setDate(d.getDate()+o);const ds=d.toISOString().slice(0,10),H=S.hours||9;
-const next=S.tests.filter(t=>dd(t.date)>=o).sort((a,b)=>a.date.localeCompare(b.date))[0];const gap=next?dd(next.date)-o:99;
-let rows;if(gap==0)rows=[["Test day","Give "+next.name+" (3h20m) + analysis of every mistake",+Math.min(H,6).toFixed(1)]];
-else if(gap==1)rows=[["Eve of test","Light revision of "+(next.ch||"test chapters")+", formulas & cards only",+(H*.6).toFixed(1)],["Rest","Sleep early, no new topics",0]];
-else{const P=prio().slice(o*2,o*2+2);const L=H*.45/Math.max(P.length,1);rows=[["Revision",dueRev().slice(0,3).join(", ")||"Flashcards + weak chapters",+(H*.15).toFixed(1)],...P.map(x=>[x.s,"Learn: "+x.c+(HOT.includes(x.c)?" ⭐":""),+L.toFixed(1)]),["PYQ/MCQ","50 PYQs on today's chapters",+(H*.25).toFixed(1)],["Boards","NCERT diagrams / practical file / 1 theory paper section",+(H*.15).toFixed(1)]]}
-return `<div class="card"><b>${o==0?"Today":o==1?"Tomorrow":ds}</b> <small>${next?"next test in "+gap+"d":""}</small>${rows.map(r=>`<div class="ch"><span class="chip">${r[0]}</span><span style="flex:1;font-size:13px">${r[1]}</span><b>${r[2]}h</b></div>`).join("")}</div>`}
-render();
-</script></body></html>
+const TABS=[["home","🏠","Home"],["plan","📅","Plan"],["learn","📖","Learn"],["test","📝","Test"],["rev","🔁","Revise"],["traps","⚠️","Traps"
